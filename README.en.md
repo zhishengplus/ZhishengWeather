@@ -6,14 +6,14 @@
 </p>
 
 <p align="center">
-  <a href="https://gitee.com/zhisheng8888/ZhishengWeather/releases/download/v0.1.7/ZhishengWeather-v0.1.7-20261219-public.apk"><img src="assets/readme/button-download-en.png" height="56" alt="Download 0.1.7 from Gitee"></a>
+  <a href="https://gitee.com/zhisheng8888/ZhishengWeather/releases/download/v0.1.7.3/ZhishengWeather-v0.1.7.3-20261256-public.apk"><img src="assets/readme/button-download-en.png" height="56" alt="Download 0.1.7.3 from Gitee"></a>
   &nbsp;
   <a href="https://github.com/zhishengplus/ZhishengWeather/releases/latest"><img src="assets/readme/button-github-en.png" height="56" alt="Download from GitHub Releases"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/zhishengplus/ZhishengWeather/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/zhishengplus/ZhishengWeather?style=flat-square&label=Stars&labelColor=17303D&color=16677D"></a>
-  <a href="https://github.com/zhishengplus/ZhishengWeather/releases/latest"><img alt="Version 0.1.7" src="https://img.shields.io/badge/version-0.1.7-16677D?style=flat-square&labelColor=17303D"></a>
+  <a href="https://github.com/zhishengplus/ZhishengWeather/releases/latest"><img alt="Version 0.1.7.3" src="https://img.shields.io/badge/version-0.1.7.3-16677D?style=flat-square&labelColor=17303D"></a>
   <img alt="Android 8.0 or later" src="https://img.shields.io/badge/Android-8.0%2B-16677D?style=flat-square&labelColor=17303D">
   <img alt="No ads" src="https://img.shields.io/badge/ads-none-B98A3E?style=flat-square&labelColor=17303D">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16677D?style=flat-square&labelColor=17303D"></a>
@@ -29,11 +29,11 @@ When I open a weather app, I want a few answers fast: how warm it is right now, 
 
 If a source doesn't return a number, the field stays empty instead of being filled with an estimate, and the details always show which source each reading came from. The app's interface is in Simplified Chinese, with Japanese as an option.
 
-## What's new in 0.1.7
+## What's new in 0.1.7.3
 
-Explore twilight in full screen. Scrub the timeline to see light move across the clouds and hills. The short-term precipitation view now has an interactive water surface. Expired and cancelled warnings leave the home screen. The hourly forecast and weather calendar widgets bring more of the forecast to your home screen.
+Compare the weather at your origin and destination, pick a time to leave, or check the tide for a nearby port. Forecast tides cannot determine whether it is safe to go ashore.
 
-New and returning users can receive the Isobar Capsule and have one 10% chance of receiving the Rose Vine Ring. Automatic awards of First Light and the Clear Sky Ring have ended. Existing collectibles keep their serial numbers and inscriptions. Each automatic reward can be issued only once. Gifts and transfers can still add other serial numbers of the same design to your collection. Press and hold a badge or its caption to rearrange your collection.
+Change the shape of an existing widget, play a spoken weather report, or share a forecast image with the address hidden. Hourly charts now leave gaps for missing observations. Background city updates require a separate opt-in and permission.
 
 ## Features introduced in 0.1.6
 
@@ -173,21 +173,25 @@ For decisions about safety, follow the warnings issued by your local meteorologi
 - The Zhisheng location service is off by default. When it's on, coordinates, accuracy and a random install ID go to the developer's server and are resolved to an address through the Amap Web service. Turning it off stops uploads, and you can delete the location history already uploaded.
 - Claiming a badge uploads a random profile and install ID, the device model and a digest of the device identifier; the app never reads the IMEI or MAC address. If location permission is granted and a position is available, the latest location is attached.
 - The typhoon page requests map tiles from Tianditu and does not read your device location.
+- When you check in, the leaderboard shows your public nickname and selected weather. You can hide the city name or withdraw the check-in. Keep the app data if you need to withdraw it later.
+- Mainland tide station searches run locally. Selecting a station requests the public page for that port and date from www.aichaoxibiao.com. The request excludes your search terms and location coordinates.
 
-The full text is in the in-app privacy notice (隐私说明). System permissions used:
+The full text is in the in-app privacy notice (隐私说明). Selected system permissions are listed below.
 
 | Permission | Why |
 |:--|:--|
 | Internet | Weather, places, badges and update checks |
 | Network state | Know whether you're online |
 | Install packages | Open the system installer after you download an update in settings; nothing installs silently |
-| Approximate / precise location | Optional; requested only when you locate yourself; no background location |
+| Approximate or precise location | Optional when locating your current city |
+| Background location | Requires separate consent and permission for automatic city changes. The app checks city boundaries on the device and uses the city center for forecasts. |
+| Screenshot detection and image access | Android 14 and later use system screenshot events. On Android 13 and earlier, image access is requested only if you enable the screenshot sharing prompt. |
 | Notifications | Weather reminders, alerts and the persistent weather notification |
 | Run at startup | Keep widgets and reminders updating after a reboot |
 
 ## Download and install
 
-1. Download `ZhishengWeather-v0.1.7-20261219-public.apk` from [Gitee](https://gitee.com/zhisheng8888/ZhishengWeather/releases/tag/v0.1.7) (recommended) or [GitHub Releases](https://github.com/zhishengplus/ZhishengWeather/releases/latest). Both host the same file.
+1. Download `ZhishengWeather-v0.1.7.3-20261256-public.apk` from [Gitee](https://gitee.com/zhisheng8888/ZhishengWeather/releases/tag/v0.1.7.3) (recommended) or [GitHub Releases](https://github.com/zhishengplus/ZhishengWeather/releases/latest). Both host the same file.
 2. Install it on Android 8.0 or later. The "install unknown apps" prompt is the system's standard notice for APKs from outside an app store, not an extra permission the app asks for.
 3. On first launch, locate yourself or pick a city. Later you can check for updates in settings; updating in place keeps your cities, settings and badges.
 
@@ -195,15 +199,15 @@ The full text is in the in-app privacy notice (隐私说明). System permissions
 <summary><b>Verify the APK</b></summary>
 <br>
 
-SHA-256 for 0.1.7:
+SHA-256 for 0.1.7.3:
 
 ```text
-91109272F2B54D1D57AF71819F0F0D0A426E94E1D97AFE197414DBA97C852525
+C9015558E7A027A448F5A427C5627480C36FDF1F87ACEE95628B844854F9EFF8
 ```
 
 ```bash
-certutil -hashfile ZhishengWeather-v0.1.7-20261219-public.apk SHA256   # Windows
-shasum -a 256 ZhishengWeather-v0.1.7-20261219-public.apk                # macOS / Linux
+certutil -hashfile ZhishengWeather-v0.1.7.3-20261256-public.apk SHA256   # Windows
+shasum -a 256 ZhishengWeather-v0.1.7.3-20261256-public.apk                # macOS / Linux
 ```
 
 GitHub Releases also includes `SHA256SUMS.txt`.

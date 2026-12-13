@@ -6,14 +6,14 @@
 </p>
 
 <p align="center">
-  <a href="https://gitee.com/zhisheng8888/ZhishengWeather/releases/download/v0.1.7/ZhishengWeather-v0.1.7-20261219-public.apk"><img src="assets/readme/button-download-zh.png" height="56" alt="下载 0.1.7（Gitee 主下载）"></a>
+  <a href="https://gitee.com/zhisheng8888/ZhishengWeather/releases/download/v0.1.7.3/ZhishengWeather-v0.1.7.3-20261256-public.apk"><img src="assets/readme/button-download-zh.png" height="56" alt="下载 0.1.7.3（Gitee 主下载）"></a>
   &nbsp;
   <a href="https://github.com/zhishengplus/ZhishengWeather/releases/latest"><img src="assets/readme/button-github-zh.png" height="56" alt="GitHub 备用下载"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/zhishengplus/ZhishengWeather/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/zhishengplus/ZhishengWeather?style=flat-square&label=Stars&labelColor=17303D&color=16677D"></a>
-  <a href="https://github.com/zhishengplus/ZhishengWeather/releases/latest"><img alt="当前版本 0.1.7" src="https://img.shields.io/badge/版本-0.1.7-16677D?style=flat-square&labelColor=17303D"></a>
+  <a href="https://github.com/zhishengplus/ZhishengWeather/releases/latest"><img alt="当前版本 0.1.7.3" src="https://img.shields.io/badge/版本-0.1.7.3-16677D?style=flat-square&labelColor=17303D"></a>
   <img alt="Android 8.0 及以上" src="https://img.shields.io/badge/Android-8.0%2B-16677D?style=flat-square&labelColor=17303D">
   <img alt="没有广告" src="https://img.shields.io/badge/广告-没有-B98A3E?style=flat-square&labelColor=17303D">
   <a href="LICENSE"><img alt="MIT 许可" src="https://img.shields.io/badge/许可-MIT-16677D?style=flat-square&labelColor=17303D"></a>
@@ -29,11 +29,17 @@
 
 数据源没给的数字就留空，不拿估算值凑满；每一项读数用的是哪个来源，都能在详情里查到。
 
-## 0.1.7 更新
+## 0.1.7.3 更新
 
-霞光时刻可以全屏查看。拖动时间轴，看太阳落下时山影和云层怎样变化。短时降水用可拨动的水面呈现，预警会随解除或过期退出首页。桌面新增时日预报和天气月历，点日期可打开万年历。
+短时降水能看雨雪何时转强或停歇。逐时曲线保留缺测时段，预警会标明发布范围。
 
-新版活动向新老用户开放。领取等压舱时有一次 10% 的机会获得玫瑰藤蔓金戒。初光和澄空之戒停止自动发放，原有收藏、编号和署名继续保留。活动奖励只自动发一次。通过赠送或恢复转入，仍可收藏同款的不同编号。长按徽章图案或文字即可给收藏换个顺序。
+打开「出行天气」，按小时挑出发时间，或比较出发地与目的地未来三天的天气。
+
+在「潮汐与赶海」选港站，拖动时间轴查看潮高和涨落趋势。潮汐预报不能替代现场安全判断。
+
+在设置里搜索「形色」，试试十种轮廓。已添加的桌面小组件可以直接换样式。点首页实况旁的播报按钮听天气。切换城市时，上一座城市的播报会停止。
+
+横屏长按可调整模块。主页可以分享天气长图，分享前可隐藏地址和二维码。在「设置 → 关于 → 天气排行」设置公开昵称后可参与打卡，也可以隐藏城市名或撤回打卡。
 
 ## 0.1.6 功能回顾
 
@@ -173,21 +179,25 @@
 - 「枳生天气位置服务」默认关闭。开启后，坐标、精度和随机安装标识会发到开发者服务器，由高德 Web 服务解析地址；关闭后停止上传，也可以删除已经上传的位置记录。
 - 领取徽章时会上传随机档案和安装标识、设备型号与设备标识摘要，不读取 IMEI 或 MAC；如果已经授权定位并取得位置，会附带最近一次位置。
 - 进入台风页时会向天地图请求地图瓦片，这一页不读取设备位置。
+- 主动打卡后，天气排行会展示公开昵称和所选实况。可隐藏城市名或撤回打卡。卸载或清除数据会丢失本机撤回凭据。
+- 内地潮汐站在本机搜索。选站后，应用向爱潮汐表（www.aichaoxibiao.com）请求所选港口和日期的公开页面，不发送搜索词或定位坐标。
 
-完整内容见应用里的「隐私说明」。用到的系统权限如下：
+完整内容见应用里的「隐私说明」。部分系统权限及用途如下。
 
 | 权限 | 用途 |
 |:--|:--|
 | 网络 | 获取天气、地点、徽章和更新信息 |
 | 网络状态 | 判断当前是否联网 |
 | 安装应用 | 在设置里检查更新，下载后打开系统安装页；不会静默安装 |
-| 大致位置 / 精确位置 | 可选，定位当前位置时才申请；不申请后台位置 |
+| 大致位置 / 精确位置 | 可选，用于定位当前位置 |
+| 后台位置 | 仅在单独同意并授权「后台更新所在城市」后使用。本机离线判断是否换城，按城市中心查询天气。 |
+| 截屏检测与图片读取 | Android 14 及以上使用系统截屏事件。Android 13 及以下仅在主动开启截屏分享浮窗时申请图片读取权限。 |
 | 通知 | 天气提醒、预警和常驻天气通知 |
 | 开机启动 | 重启手机后继续更新桌面小组件和提醒 |
 
 ## 下载与安装
 
-1. 从 [Gitee](https://gitee.com/zhisheng8888/ZhishengWeather/releases/tag/v0.1.7)（推荐）或 [GitHub Releases](https://github.com/zhishengplus/ZhishengWeather/releases/latest) 下载 `ZhishengWeather-v0.1.7-20261219-public.apk`，两边是同一个安装包。
+1. 从 [Gitee](https://gitee.com/zhisheng8888/ZhishengWeather/releases/tag/v0.1.7.3)（推荐）或 [GitHub Releases](https://github.com/zhishengplus/ZhishengWeather/releases/latest) 下载 `ZhishengWeather-v0.1.7.3-20261256-public.apk`，两边是同一个安装包。
 2. 安装到 Android 8.0 及以上的手机。系统提示「允许安装未知来源应用」是安装渠道的提示，不是枳生天气额外申请的权限。
 3. 首次打开时选择定位当前位置，或者手动选城。以后可以在设置里检查更新，覆盖安装会保留城市、设置和徽章。
 
@@ -195,15 +205,15 @@
 <summary><b>校验安装包</b></summary>
 <br>
 
-0.1.7 的 SHA-256：
+0.1.7.3 的 SHA-256：
 
 ```text
-91109272F2B54D1D57AF71819F0F0D0A426E94E1D97AFE197414DBA97C852525
+C9015558E7A027A448F5A427C5627480C36FDF1F87ACEE95628B844854F9EFF8
 ```
 
 ```bash
-certutil -hashfile ZhishengWeather-v0.1.7-20261219-public.apk SHA256   # Windows
-shasum -a 256 ZhishengWeather-v0.1.7-20261219-public.apk                # macOS / Linux
+certutil -hashfile ZhishengWeather-v0.1.7.3-20261256-public.apk SHA256   # Windows
+shasum -a 256 ZhishengWeather-v0.1.7.3-20261256-public.apk                # macOS / Linux
 ```
 
 GitHub Releases 里也附有 `SHA256SUMS.txt`。
