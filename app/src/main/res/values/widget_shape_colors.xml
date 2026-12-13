@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 形色天气组件配色：Android 12 以下的静态浅色色板 -->
+<resources>
+    <color name="widget_shape_sun_fill">#FFFFDDB3</color>
+    <color name="widget_shape_sun_ink">#FF2B1700</color>
+    <color name="widget_shape_night_fill">#FF2B3A6B</color>
+    <color name="widget_shape_night_ink">#FFDDE1FF</color>
+    <color name="widget_shape_partly_fill">#FFD6E3F7</color>
+    <color name="widget_shape_partly_ink">#FF0F1D2E</color>
+    <color name="widget_shape_cloud_fill">#FFE1E2EC</color>
+    <color name="widget_shape_cloud_ink">#FF1A1C23</color>
+    <color name="widget_shape_rain_fill">#FFC7DBFF</color>
+    <color name="widget_shape_rain_ink">#FF001A41</color>
+    <color name="widget_shape_storm_fill">#FF6E4F7A</color>
+    <color name="widget_shape_storm_ink">#FFFAD8FF</color>
+    <color name="widget_shape_snow_fill">#FFEEF1FA</color>
+    <color name="widget_shape_snow_ink">#FF25303F</color>
+    <color name="widget_shape_fog_fill">#FFD5D7DF</color>
+    <color name="widget_shape_fog_ink">#FF2E3038</color>
+    <color name="widget_shape_wind_fill">#FFD3E4F5</color>
+    <color name="widget_shape_wind_ink">#FF0B1D2C</color>
+    <color name="widget_shape_badge">#FFFBF8FD</color>
+</resources>

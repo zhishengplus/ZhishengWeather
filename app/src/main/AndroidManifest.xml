@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!--
+      位置权限：**可选功能**，默认关闭。
+      仅当用户在设置里主动开启「定位当前城市」并点击定位按钮时才申请；
+      默认支持粗略位置；首次定位、街道级定位或用户选择 GPS 重试时可申请精确位置。
+      GPS 重试不会自动开启街道地址显示。
+      始终不申请后台位置。
+      拒绝后 App 全部功能照常可用（手动搜索城市）。
+    -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Required by system live-wallpaper preview hosts, including HyperOS. -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <uses-feature android:name="android.software.live_wallpaper" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.network" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Discover system calendar/clock entry points without reading their data. -->
+    <queries>
+        <package android:name="com.android.deskclock" />
+        <package android:name="com.sec.android.app.clockpackage" />
+        <package android:name="com.huawei.deskclock" />
+        <package android:name="com.hihonor.deskclock" />
+        <package android:name="com.coloros.alarmclock" />
+        <package android:name="com.oplus.alarmclock" />
+        <package android:name="com.android.BBKClock" />
+        <package android:name="com.vivo.clock" />
+        <package android:name="com.google.android.deskclock" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_CALENDAR" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_CLOCK" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SHOW_ALARMS" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".ZhishengApplication"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/zw_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/zw_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ZhishengWeather">
+
+        <service
+            android:name=".wallpaper.WeatherWallpaperService"
+            android:label="@string/weather_wallpaper_name"
+            android:permission="android.permission.BIND_WALLPAPER"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/weather_wallpaper" />
+        </service>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="fullUser"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode">
+        </activity>
+        <!--
+          桌面图标通过互斥 activity-alias 切换。先启用目标别名、再禁用旧别名，
+          可在不重装 App 的前提下刷新桌面入口；复用旧默认别名以保留桌面位置。
+        -->
+        <activity-alias
+            android:name=".IconCharacter"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/zw_launcher"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/zw_launcher_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <!-- 旧默认组件名保持不变；显式选择的天气娘使用独立别名。 -->
+        <activity-alias android:name=".IconWeatherGirl" android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_launcher_character" android:roundIcon="@mipmap/ic_launcher_character_round"
+            android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <!-- 已选旧简约的用户保留原组件入口，显示新的默认图标。 -->
+        <activity-alias android:name=".IconMinimal" android:enabled="false" android:exported="true"
+            android:icon="@mipmap/zw_launcher" android:roundIcon="@mipmap/zw_launcher_round"
+            android:label="@string/app_name" android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <receiver android:name=".data.AppIconUpgradeReceiver" android:exported="false">
+            <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>
+        </receiver>
+        <activity android:name=".widget.WidgetConfigActivity" android:exported="true" android:label="桌面天气">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+        <activity-alias android:name=".WidgetWeatherEntry" android:exported="false" android:targetActivity=".MainActivity" />
+        <activity-alias android:name="${applicationId}.WidgetConfigure" android:targetActivity=".widget.WidgetConfigActivity"
+            android:exported="true" android:label="桌面天气">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity-alias>
+        <activity android:name=".widget.WidgetLaunchActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <receiver android:name=".widget.WidgetPinReceiver" android:exported="false" />
+        <receiver android:name=".widget.FreshWidgetProvider" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.WALLPAPER_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".widget.VistaPulseWidgetProvider" android:label="枳生天气 · 澄空 · 时光气象" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_vista_pulse" /></receiver>
+        <receiver android:name=".widget.VistaNowWidgetProvider" android:label="枳生天气 · 澄空 · 天气小窗" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_vista_now" /></receiver>
+        <receiver android:name=".widget.VistaBandWidgetProvider" android:label="枳生天气 · 澄空 · 逐时天光" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_vista_band" /></receiver>
+        <receiver android:name=".widget.VistaWeekWidgetProvider" android:label="枳生天气 · 澄空 · 日历天气" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_vista_week" /></receiver>
+        <receiver android:name=".widget.VistaSceneWidgetProvider" android:label="枳生天气 · 澄空 · 天气全景" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_vista_scene" /></receiver>
+        <receiver android:name=".widget.VistaComboWidgetProvider" android:label="枳生天气 · 澄空 · 时日预报" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_vista_combo" /></receiver>
+        <receiver android:name=".widget.ClassicComboWidgetProvider" android:label="枳生天气 · 经典 · 时日预报" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_classic_combo" /></receiver>
+        <receiver android:name=".widget.VistaMonthWidgetProvider" android:label="枳生天气 · 澄空 · 天气月历" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_vista_month" /></receiver>
+        <receiver android:name=".widget.ClassicPulseWidgetProvider" android:label="枳生天气 · 经典 · 时间信号" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_classic_pulse" /></receiver>
+        <receiver android:name=".widget.ClassicNowWidgetProvider" android:label="枳生天气 · 经典 · 微型观测站" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_classic_now" /></receiver>
+        <receiver android:name=".widget.ClassicBandWidgetProvider" android:label="枳生天气 · 经典 · 出行监测" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_classic_band" /></receiver>
+        <receiver android:name=".widget.ClassicWeekWidgetProvider" android:label="枳生天气 · 经典 · 五日趋势" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_classic_week" /></receiver>
+        <receiver android:name=".widget.ClassicSceneWidgetProvider" android:label="枳生天气 · 经典 · 气象终端" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_classic_scene" /></receiver>
+        <receiver android:name=".widget.ClassicMonthWidgetProvider" android:label="枳生天气 · 经典 · 天气月历" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_classic_month" /></receiver>
+        <receiver android:name=".widget.ShapeWeatherWidgetProvider" android:label="@string/widget_shape_label" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_shape" /></receiver>
+
+        <activity-alias
+            android:name=".IconClassic"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/zw_launcher"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/zw_launcher_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name=".IconLight"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/zw_launcher"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/zw_launcher_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+    </application>
+
+</manifest>

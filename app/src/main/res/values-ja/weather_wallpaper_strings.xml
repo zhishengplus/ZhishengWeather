@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weather_wallpaper_name">枳生天気 · 天気ライブ壁紙</string>
+    <string name="weather_wallpaper_description">山と湖、空の広がりの二つの構図から選べます。選択中の都市の太陽の位置や天気に応じて、空の光、雲、雨や雪、湖面の映り込みが変化します。有効化すると天気を毎時間更新し、画面の点灯時にも確認します。省電力設定により更新が遅れる場合があります。気温、湿度、降水確率、空気質、風速を選択して表示できます。</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_shape_label">枳生天気 · 形色</string>
+    <string name="widget_shape_description">現在選択中の都市の天気に合わせて、輪郭が変わります。</string>
+    <string name="widget_shape_demo_city">南京市</string>
+    <string name="widget_shape_demo_condition">晴れ</string>
+    <string name="widget_shape_choose_city">都市を選択</string>
+    <string name="widget_shape_unavailable">天気情報なし</string>
+    <string name="widget_shape_stale">天気は更新待ち</string>
+    <string name="widget_shape_high">最高 %1$s</string>
+    <string name="widget_shape_low">最低 %1$s</string>
+</resources>

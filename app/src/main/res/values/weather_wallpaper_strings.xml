@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weather_wallpaper_name">枳生天气 · 天气动态壁纸</string>
+    <string name="weather_wallpaper_description">山湖与开阔天空两种构图，天光随首页城市的太阳位置变化。云层、雨雪与湖面倒影呼应当时的天气。启用后每小时更新天气，亮屏后补查，省电限制可能延后后台更新。可选温度、湿度、降水概率、空气质量与风速。</string>
+</resources>

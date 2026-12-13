@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_shape_label">枳生天气 · 形色</string>
+    <string name="widget_shape_description">当前城市天气，轮廓随实况变化。</string>
+    <string name="widget_shape_demo_city">南京市</string>
+    <string name="widget_shape_demo_condition">晴</string>
+    <string name="widget_shape_choose_city">选择城市</string>
+    <string name="widget_shape_unavailable">暂无天气</string>
+    <string name="widget_shape_stale">天气待更新</string>
+    <string name="widget_shape_high">最高%1$s</string>
+    <string name="widget_shape_low">最低%1$s</string>
+</resources>

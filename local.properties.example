@@ -1,0 +1,5 @@
+# Optional. Copy to local.properties locally only.
+# Client-side build inputs are recoverable from any APK you share.
+tianditu.token=
+xiaomi.appKey=
+xiaomi.sign=

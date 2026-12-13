@@ -1,0 +1,37 @@
+<resources>
+    <attr name="monthWidgetShadowColor" format="color" />
+    <style name="WidgetMonthShadowPlain"><item name="monthWidgetShadowColor">@android:color/transparent</item></style>
+    <style name="WidgetMonthShadowLight"><item name="monthWidgetShadowColor">#B8000000</item></style>
+    <style name="WidgetMonthShadowDark"><item name="monthWidgetShadowColor">#B8FFFFFF</item></style>
+    <style name="WidgetMonthInk">
+        <item name="android:shadowColor">?attr/monthWidgetShadowColor</item>
+        <item name="android:shadowRadius">1.5</item>
+        <item name="android:shadowDy">0.5</item>
+    </style>
+    <style name="WidgetMonthDay" parent="WidgetMonthInk">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_marginStart">2dp</item>
+        <item name="android:layout_marginEnd">2dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">9dp</item>
+        <item name="android:autoSizeMaxTextSize">18dp</item>
+        <item name="android:autoSizeStepGranularity">1px</item>
+    </style>
+    <style name="WidgetMonthWeekday" parent="WidgetMonthDay">
+        <item name="android:maxLines">1</item>
+        <item name="android:autoSizeMaxTextSize">12dp</item>
+    </style>
+    <style name="WidgetMonthHeaderLine" parent="WidgetMonthInk">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+    </style>
+</resources>

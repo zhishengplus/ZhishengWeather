@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 形色天气组件配色：Material You 深色 -->
+<resources>
+    <color name="widget_shape_sun_fill">@android:color/system_accent3_700</color>
+    <color name="widget_shape_sun_ink">@android:color/system_accent3_100</color>
+    <color name="widget_shape_night_fill">@android:color/system_accent1_900</color>
+    <color name="widget_shape_night_ink">@android:color/system_accent1_100</color>
+    <color name="widget_shape_partly_fill">@android:color/system_accent2_700</color>
+    <color name="widget_shape_partly_ink">@android:color/system_accent2_100</color>
+    <color name="widget_shape_cloud_fill">@android:color/system_neutral2_700</color>
+    <color name="widget_shape_cloud_ink">@android:color/system_neutral2_100</color>
+    <color name="widget_shape_rain_fill">@android:color/system_accent1_700</color>
+    <color name="widget_shape_rain_ink">@android:color/system_accent1_100</color>
+    <color name="widget_shape_storm_fill">@android:color/system_accent3_800</color>
+    <color name="widget_shape_storm_ink">@android:color/system_accent3_100</color>
+    <color name="widget_shape_snow_fill">@android:color/system_accent2_800</color>
+    <color name="widget_shape_snow_ink">@android:color/system_accent2_50</color>
+    <color name="widget_shape_fog_fill">@android:color/system_neutral2_800</color>
+    <color name="widget_shape_fog_ink">@android:color/system_neutral2_200</color>
+    <color name="widget_shape_wind_fill">@android:color/system_accent2_700</color>
+    <color name="widget_shape_wind_ink">@android:color/system_accent2_100</color>
+    <color name="widget_shape_badge">@android:color/system_neutral1_800</color>
+</resources>

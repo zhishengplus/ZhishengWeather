@@ -1,0 +1,17 @@
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.pfx
+*.apk
+*.aab
+*.iml
+.env*
+.DS_Store
+.idea/
+.gradle/
+.kotlin/
+build/
+captures/

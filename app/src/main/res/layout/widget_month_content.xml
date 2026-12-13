@@ -1,0 +1,84 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/widget_surface" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@drawable/widget_vista_clip_outline" android:clipToOutline="true" android:scaleType="fitXY" android:importantForAccessibility="no" />
+    <LinearLayout android:id="@+id/widget_content" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+        <LinearLayout android:id="@+id/month_heading" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/month_title" style="@style/WidgetMonthHeaderLine" android:fontFamily="sans-serif-medium" android:textSize="24sp" />
+                <TextView android:id="@+id/month_subtitle" style="@style/WidgetMonthHeaderLine" android:layout_marginTop="2dp" android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/widget_weather_hit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="end" android:orientation="vertical">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical">
+                    <ImageView android:contentDescription="@string/widget_weather_description" android:id="@+id/widget_icon" android:layout_width="25dp" android:layout_height="25dp" android:scaleType="fitCenter" />
+                    <TextView style="@style/WidgetMonthInk" android:id="@+id/widget_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:fontFamily="sans-serif-medium" android:includeFontPadding="false" android:singleLine="true" />
+                </LinearLayout>
+                <TextView android:id="@+id/widget_city" style="@style/WidgetMonthHeaderLine" android:maxWidth="92dp" android:gravity="end" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:id="@+id/month_divider" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="6dp" android:importantForAccessibility="no"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="24dp">
+            <TextView android:id="@+id/month_weekday_0" style="@style/WidgetMonthWeekday" android:text="一" />
+            <TextView android:id="@+id/month_weekday_1" style="@style/WidgetMonthWeekday" android:text="二" />
+            <TextView android:id="@+id/month_weekday_2" style="@style/WidgetMonthWeekday" android:text="三" />
+            <TextView android:id="@+id/month_weekday_3" style="@style/WidgetMonthWeekday" android:text="四" />
+            <TextView android:id="@+id/month_weekday_4" style="@style/WidgetMonthWeekday" android:text="五" />
+            <TextView android:id="@+id/month_weekday_5" style="@style/WidgetMonthWeekday" android:text="六" />
+            <TextView android:id="@+id/month_weekday_6" style="@style/WidgetMonthWeekday" android:text="日" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/month_row_0" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <TextView android:id="@+id/month_day_0" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_1" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_2" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_3" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_4" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_5" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_6" style="@style/WidgetMonthDay" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/month_row_1" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <TextView android:id="@+id/month_day_7" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_8" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_9" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_10" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_11" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_12" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_13" style="@style/WidgetMonthDay" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/month_row_2" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <TextView android:id="@+id/month_day_14" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_15" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_16" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_17" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_18" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_19" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_20" style="@style/WidgetMonthDay" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/month_row_3" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <TextView android:id="@+id/month_day_21" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_22" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_23" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_24" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_25" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_26" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_27" style="@style/WidgetMonthDay" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/month_row_4" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <TextView android:id="@+id/month_day_28" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_29" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_30" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_31" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_32" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_33" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_34" style="@style/WidgetMonthDay" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/month_row_5" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <TextView android:id="@+id/month_day_35" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_36" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_37" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_38" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_39" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_40" style="@style/WidgetMonthDay" />
+            <TextView android:id="@+id/month_day_41" style="@style/WidgetMonthDay" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

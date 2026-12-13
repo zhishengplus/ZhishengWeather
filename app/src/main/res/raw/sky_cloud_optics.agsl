@@ -1,0 +1,106 @@
+uniform shader cumulusMap;
+uniform shader stratusMap;
+uniform float2 mapSize;
+uniform float2 viewport;
+uniform float horizon;
+uniform float2 travel;
+uniform float2 cloudPhase;  // cloud development and signed transport into the view, radians
+uniform float4 sunAxes;     // directions of the two broad shafts in the view plane
+uniform float2 heatedAir; // daytime heat weight, periodic phase
+uniform float2 layers;
+uniform float3 illumination;
+uniform float3 source;   // horizontal position, height on the sky, direct transmission
+uniform float4 air;      // extinction, storm illumination, effect level, scroll retreat
+layout(color) uniform half4 zenith;
+layout(color) uniform half4 airlight;
+layout(color) uniform half4 paper;
+layout(color) uniform half4 beam;
+layout(color) uniform half4 shadow;
+layout(color) uniform half4 silver;
+
+float3 scatterCloud(float3 behind, half4 sampleValue, float opacity, float distanceFade, float relief) {
+    // These are premultiplied optical response maps, not an RGB photograph.
+    float a = sampleValue.a;
+    float scatter = dot(sampleValue.rgb, illumination) / max(a, .0001);
+    float3 underside = shadow.rgb * mix(float3(1.0), float3(.56, .65, .76), relief);
+    float rim = (1.0 - smoothstep(.23, .89, a)) * smoothstep(.37, .88, scatter);
+    float3 cloud = mix(underside, silver.rgb, smoothstep(.075, .93, scatter));
+    cloud = mix(cloud, beam.rgb, rim * .26 * source.z);
+    cloud = mix(cloud, airlight.rgb, distanceFade);
+    return mix(behind, cloud, a * opacity);
+}
+
+// Continuous sampling in the body of a cloud. The horizon stays attached to the air layer.
+// Use the same angular field for the Canvas texture mesh and the hardware shader.
+float2 cloudUv(float yaw, float v, float layer, float centre, float travelX) {
+    float shape = cloudPhase.x;
+    float high = 1.0 - v;
+    float cells = yaw * 17.0 + v * 4.4 + layer * 2.3;
+    float billow = sin(cells + shape * (2.0 - layer)) - sin(cells);
+    float shear = sin(shape + yaw * 24.0 - v * 5.2) - sin(yaw * 24.0 - v * 5.2);
+    float front = v * 6.4 + yaw * 4.0 + layer;
+    float rolling = sin(front + cloudPhase.y) - sin(front);
+    float height = high * (0.72 + v * 0.28);
+    return float2(centre + yaw - travelX + high * (.0032 * shear + yaw * .095 * rolling),
+        v + height * ((.035 - .018 * layer) * billow + .010 * shear + .068 * rolling));
+}
+
+float lightShaft(float2 ray, float2 axis, float width, float reach) {
+    float2 p = float2((dot(ray, axis) - .32) / reach, dot(ray, float2(-axis.y, axis.x)) / width);
+    return 1.0 - smoothstep(0.0, 1.0, length(p));
+}
+
+half4 main(float2 pixel) {
+    float x = pixel.x / viewport.x;
+    float v = pixel.y / horizon;
+    if (v >= 1.62 || air.w <= 0.0) return paper;
+    // Ray deflection over a heated layer is strongest along the grazing sightline.
+    // The phase and displacements both repeat continuously and only affect the scenery.
+    float sightX = pixel.x;
+    if (heatedAir.x > .001) {
+        float boundary = smoothstep(.40, .70, v) * (1.0 - smoothstep(.82, 1.02, v)) * heatedAir.x;
+        float wave = sin(x * 24.0 + v * 41.0 + 12.0 * heatedAir.y);
+        float eddies = sin(v * 101.0 - x * 8.0 - 17.0 * heatedAir.y);
+        v += boundary * (.0043 * wave + .0022 * eddies);
+        sightX += horizon * boundary * .003 * eddies;
+    }
+    float altitude = clamp(v, 0.0, 1.0);
+    float opticalPath = (1.0 - exp(-1.8 * altitude * altitude)) / .835;
+    float3 sky = mix(zenith.rgb, airlight.rgb, clamp(opticalPath, 0.0, 1.0));
+    float2 toLight = float2((x - source.x) * viewport.x / horizon, v - source.y);
+    float halo = exp(-dot(toLight, toLight) * 4.8) * source.z * air.z;
+    sky = mix(sky, beam.rgb, halo * .36);
+    float aureole = exp(-length(toLight) * 12.0) * source.z * (1.0 - air.x) * air.z;
+    sky = mix(sky, beam.rgb, aureole * .52);
+    if (source.z > .015) {
+        float shaft = .43 * lightShaft(toLight, sunAxes.xy, .113, .58)
+                    + .24 * lightShaft(toLight, sunAxes.zw, .155, .67);
+        sky = mix(sky, beam.rgb, shaft * source.z * source.z * air.z);
+    }
+    float clarity = 1.0 - .83 * air.x * (.36 + .64 * altitude);
+    float edge = 1.0 - smoothstep(.90, 1.015, v);
+    float3 view = sky;
+    if (edge > .001 && air.z > .001) {
+        // The panoramas span one full turn. The aspect ratio changes the field of view,
+        // never the shape of a cloud. Optical depth already contains aerial perspective.
+        float yaw = (sightX - viewport.x * .5) / horizon * .227;
+        float distanceFade = altitude * altitude * (.10 + .60 * air.x);
+        float relief = (.28 + .72 * smoothstep(.26, .81, x)) * (1.0 - smoothstep(.63, .99, v));
+        if (layers.x > .001) {
+            float2 p = cloudUv(yaw, altitude, 0.0, .728, travel.x) * mapSize;
+            view = scatterCloud(view, cumulusMap.eval(p), layers.x * clarity * edge * air.z, distanceFade, relief);
+        }
+        if (layers.y > .001) {
+            float2 p = cloudUv(yaw, altitude, 1.0, .545, travel.y) * mapSize;
+            view = scatterCloud(view, stratusMap.eval(p), layers.y * clarity * edge * air.z, distanceFade * .75, relief);
+        }
+        float flash = air.y * exp(-dot(toLight, toLight) * 7.0);
+        view = mix(view, silver.rgb, flash);
+    }
+    // Keep the temperature and city column legible while preserving the silhouette behind it.
+    float reading = (1.0 - smoothstep(.18, .70, x)) * .32;
+    view = mix(view, sky, reading);
+    view = mix(view, airlight.rgb, air.x * (.13 + .55 * altitude * altitude) * air.z);
+    view = mix(view, paper.rgb, smoothstep(.94, 1.62, v));
+    return half4(mix(paper.rgb, view, air.w), 1.0);
+}
