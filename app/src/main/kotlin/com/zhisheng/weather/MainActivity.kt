@@ -88,6 +88,7 @@ import com.zhisheng.weather.ui.HistoryScreen
 import com.zhisheng.weather.ui.DailyForecastScreen
 import com.zhisheng.weather.ui.RadarScreen
 import com.zhisheng.weather.ui.TyphoonScreen
+import com.zhisheng.weather.ui.FeatureHubScreen
 import com.zhisheng.weather.ui.UpdateOpeningHandledKey
 import com.zhisheng.weather.ui.UpdateOpeningOverlay
 import com.zhisheng.weather.ui.UpdateOpeningPreferenceFile
@@ -534,6 +535,7 @@ class MainActivity : ComponentActivity() {
                             onPrecipitationClick = { screen = AppScreen.PRECIPITATION },
                             onHourlyClick = { screen = AppScreen.HOURLY_DETAIL },
                             onTyphoonClick = { if (ReleaseFeatures.typhoon) screen = AppScreen.TYPHOON },
+                            onFeatureHubClick = { screen = AppScreen.FEATURE_HUB },
                         )
                         }
                         val overlayVisible = screen != AppScreen.HOME
@@ -625,6 +627,14 @@ class MainActivity : ComponentActivity() {
                                         cityName = uiState.selectedCity?.displayName,
                                         tempUnit = uiState.tempUnit,
                                         windUnit = uiState.prefs.windUnit,
+                                        onBack = { screen = AppScreen.HOME },
+                                        city = uiState.selectedCity,
+                                        pressureUnit = uiState.prefs.pressureUnit,
+                                    )
+                                    AppScreen.FEATURE_HUB -> FeatureHubScreen(
+                                        cityName = uiState.selectedCity?.displayName,
+                                        latitude = uiState.selectedCity?.latitude ?: 0.0,
+                                        longitude = uiState.selectedCity?.longitude ?: 0.0,
                                         onBack = { screen = AppScreen.HOME },
                                     )
                                     AppScreen.HISTORY -> HistoryScreen(

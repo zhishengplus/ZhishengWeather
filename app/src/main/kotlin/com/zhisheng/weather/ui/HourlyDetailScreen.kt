@@ -93,6 +93,7 @@ import kotlinx.coroutines.flow.drop
 private data class ChartPalette(
     val tempMain: Color, val tempSecond: Color, val uv: Color,
     val wind: Color, val gust: Color,
+    val pressure: Color, val visibility: Color, val humidity: Color,
     val aqiExcellent: Color, val aqiFine: Color, val aqiLightPoll: Color,
     val aqiModeratePoll: Color, val aqiHeavyPoll: Color, val aqiSeverePoll: Color,
 )
@@ -104,12 +105,14 @@ private fun rememberChartPalette(): ChartPalette {
         tempMain = Color(0xFFE3A008), tempSecond = Color(0xFFE05A18),
         uv = Color(0xFF8C52D6),
         wind = Color(0xFF2E6FD8), gust = Color(0xFF1FA055),
+        pressure = Color(0xFF7C6BE8), visibility = Color(0xFF1F9FD8), humidity = Color(0xFF18B08A),
         aqiExcellent = Color(0xFF21A356), aqiFine = Color(0xFFEFB800), aqiLightPoll = Color(0xFFFF7E00),
         aqiModeratePoll = Color(0xFFE8382B), aqiHeavyPoll = Color(0xFF8F3F97), aqiSeverePoll = Color(0xFF7E0023),
     ) else ChartPalette(
         tempMain = Color(0xFFFFD24A), tempSecond = Color(0xFFFF9830),
         uv = Color(0xFFB78CFF),
         wind = Color(0xFF38C8F0), gust = Color(0xFF50FF50),
+        pressure = Color(0xFFA99BFF), visibility = Color(0xFF52CFF6), humidity = Color(0xFF46E0B0),
         aqiExcellent = Color(0xFF35D95A), aqiFine = Color(0xFFFFE14D), aqiLightPoll = Color(0xFFFF9E2C),
         aqiModeratePoll = Color(0xFFFF5A4F), aqiHeavyPoll = Color(0xFFC77BE0), aqiSeverePoll = Color(0xFFE07A6E),
     )
@@ -127,6 +130,8 @@ fun HourlyDetailScreen(
     tempUnit: String,
     windUnit: String,
     onBack: () -> Unit,
+    city: com.zhisheng.weather.model.City? = null,
+    pressureUnit: String = "hpa",
 ) {
     val chrome = LocalZhishengChrome.current
     val palette = rememberChartPalette()
@@ -220,6 +225,11 @@ fun HourlyDetailScreen(
                         },
                     )
                     HourlyAxisLabels(display, offset, nowMs)
+                    MetricFootnotes(
+                        DetailMetricKind.FEELS_LIKE,
+                        display.map { it.weather.feelsLike },
+                        display = { v -> tempText(v, tempUnit) ?: v.roundToInt().toString() },
+                    )
                 }
             }
             if (display.any { it.weather.aqi != null }) {
@@ -244,6 +254,11 @@ fun HourlyDetailScreen(
                                 style = MaterialTheme.typography.bodySmall)
                         }
                         HourlyAxisLabels(display, offset, nowMs)
+                        MetricFootnotes(
+                            DetailMetricKind.AIR_QUALITY,
+                            display.map { it.weather.aqi?.toDouble() },
+                            display = { v -> "${v.roundToInt()}" },
+                        )
                     }
                 }
             }
@@ -273,6 +288,10 @@ fun HourlyDetailScreen(
                             },
                         )
                         HourlyAxisLabels(display, offset, nowMs)
+                        MetricFootnotes(
+                            DetailMetricKind.UV,
+                            display.map { it.weather.uvIndex?.toDouble() },
+                        )
                     }
                 }
             }
@@ -312,8 +331,118 @@ fun HourlyDetailScreen(
                             },
                         )
                         HourlyAxisLabels(display, offset, nowMs)
+                        MetricFootnotes(
+                            DetailMetricKind.WIND,
+                            display.map { it.weather.windSpeed },
+                            display = { v -> Fmt.windValue(v, windUnit) ?: v.roundToInt().toString() },
+                        )
                     }
                 }
+            }
+            if (display.any { it.weather.pressure != null }) {
+                item {
+                    ChartCard(R.drawable.ph_gauge, palette.pressure, "气压",
+                        legend = {
+                            val h = display[selected.value.coerceIn(0, display.lastIndex)].weather
+                            val value = h.pressure
+                            Text("${pressureText(value, pressureUnit)} ${DetailMetricKind.PRESSURE.level(value)}",
+                                color = ZhishengTextSecondary, style = MaterialTheme.typography.labelMedium)
+                        },
+                    ) {
+                        HourlyCurveChart(
+                            selected = selected,
+                            times = times,
+                            accent = palette.pressure,
+                            series = listOf(
+                                HourlySeries(display.map { it.weather.pressure }, palette.pressure, fill = true),
+                            ),
+                            floorAtZero = false,
+                            onSelect = { selected.value = it },
+                            bubbleText = { i ->
+                                val p = display[i].weather.pressure
+                                bubbleStamps[i] + " " +
+                                    (pressureText(p, pressureUnit) + " " + DetailMetricKind.PRESSURE.level(p))
+                            },
+                        )
+                        HourlyAxisLabels(display, offset, nowMs)
+                        MetricFootnotes(
+                            DetailMetricKind.PRESSURE,
+                            display.map { it.weather.pressure },
+                            display = { v -> Fmt.pressure(v, pressureUnit) ?: v.roundToInt().toString() },
+                        )
+                    }
+                }
+            }
+            if (display.any { it.weather.visibility != null }) {
+                item {
+                    ChartCard(R.drawable.ph_eye, palette.visibility, "能见度",
+                        legend = {
+                            val h = display[selected.value.coerceIn(0, display.lastIndex)].weather
+                            val value = h.visibility
+                            Text("${visibilityText(value)} ${DetailMetricKind.VISIBILITY.level(value)}",
+                                color = ZhishengTextSecondary, style = MaterialTheme.typography.labelMedium)
+                        },
+                    ) {
+                        HourlyCurveChart(
+                            selected = selected,
+                            times = times,
+                            accent = palette.visibility,
+                            series = listOf(
+                                HourlySeries(display.map { it.weather.visibility }, palette.visibility, fill = true),
+                            ),
+                            floorAtZero = true,
+                            onSelect = { selected.value = it },
+                            bubbleText = { i ->
+                                val v = display[i].weather.visibility
+                                bubbleStamps[i] + " " +
+                                    (visibilityText(v) + " " + DetailMetricKind.VISIBILITY.level(v))
+                            },
+                        )
+                        HourlyAxisLabels(display, offset, nowMs)
+                        MetricFootnotes(
+                            DetailMetricKind.VISIBILITY,
+                            display.map { it.weather.visibility },
+                            display = { v -> visibilityText(v) },
+                        )
+                    }
+                }
+            }
+            if (display.any { it.weather.humidity != null }) {
+                item {
+                    ChartCard(R.drawable.ph_drop, palette.humidity, "湿度",
+                        legend = {
+                            val h = display[selected.value.coerceIn(0, display.lastIndex)].weather
+                            val value = h.humidity
+                            Text("${humidityText(value)} ${DetailMetricKind.HUMIDITY.level(value)}",
+                                color = ZhishengTextSecondary, style = MaterialTheme.typography.labelMedium)
+                        },
+                    ) {
+                        HourlyCurveChart(
+                            selected = selected,
+                            times = times,
+                            accent = palette.humidity,
+                            series = listOf(
+                                HourlySeries(display.map { it.weather.humidity }, palette.humidity, fill = true),
+                            ),
+                            floorAtZero = true,
+                            onSelect = { selected.value = it },
+                            bubbleText = { i ->
+                                val v = display[i].weather.humidity
+                                bubbleStamps[i] + " " +
+                                    (humidityText(v) + " " + DetailMetricKind.HUMIDITY.level(v))
+                            },
+                        )
+                        HourlyAxisLabels(display, offset, nowMs)
+                        MetricFootnotes(
+                            DetailMetricKind.HUMIDITY,
+                            display.map { it.weather.humidity },
+                            display = { v -> humidityText(v) },
+                        )
+                    }
+                }
+            }
+            item {
+                HourlySunCard(weather = data, city = city)
             }
             item {
                 HourlyScrubberCard(selected, times, offset, display, tempUnit)
@@ -419,6 +548,15 @@ private fun tempText(celsius: Double?, unit: String): String {
     val shown = if (unit == "f") value * 9.0 / 5.0 + 32.0 else value
     return "${shown.roundToInt()}°"
 }
+
+private fun pressureText(hpa: Double?, unit: String): String =
+    Fmt.pressure(hpa, unit) ?: "--"
+
+private fun visibilityText(km: Double?): String =
+    km?.takeIf { it.isFinite() }?.let { "${it.roundToInt()}km" } ?: "--"
+
+private fun humidityText(percent: Double?): String =
+    percent?.takeIf { it.isFinite() }?.let { "${it.roundToInt()}%" } ?: "--"
 
 private fun aqiLevelText(value: Int): String = when {
     value <= 50 -> "优"

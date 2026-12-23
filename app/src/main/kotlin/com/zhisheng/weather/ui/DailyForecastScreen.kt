@@ -143,6 +143,9 @@ fun DailyForecastScreen(
     val selectedDay = trackDays.firstOrNull { it.dateMillis == selectedMillis }
         ?: trackDays.firstOrNull { forecastTemporalLabel(it.dateMillis, utcOffsetSeconds, nowMillis) == "今天" }
         ?: trackDays.firstOrNull()
+    // 信息摘要 / 图表章节专用逐时：主源仅约 24h，这里补齐 open-meteo 16 天逐时，
+    // 不影响上面「当日逐小时温度」条用的主源 hourly。
+    val trendHourly = rememberDailyTrendHourly(city, hourly)
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -220,8 +223,35 @@ fun DailyForecastScreen(
                         }
                     }
                 }
+                item { FeatureSectionTitle(3, "信息摘要", "DAY SUMMARY") }
+                item {
+                    TerminalPanel(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                        Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+                            DailyTrendSummarySection(
+                                day = day,
+                                hours = forecastHoursForDate(trendHourly, day.dateMillis, utcOffsetSeconds),
+                                tempUnit = tempUnit,
+                                windUnit = windUnit,
+                                nowMillis = nowMillis,
+                            )
+                        }
+                    }
+                }
+                item { FeatureSectionTitle(4, "逐时指标图表", "HOURLY CHART") }
+                item {
+                    TerminalPanel(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                        Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+                            DailyTrendChartSection(
+                                day = day,
+                                hours = forecastHoursForDate(trendHourly, day.dateMillis, utcOffsetSeconds),
+                                tempUnit = tempUnit,
+                                windUnit = windUnit,
+                            )
+                        }
+                    }
+                }
             }
-            item { FeatureSectionTitle(3, "天气娘简报", "WEATHER GIRL") }
+            item { FeatureSectionTitle(5, "天气娘简报", "WEATHER GIRL") }
             item {
                 ForecastSummaryPanel(
                     digest = buildForecastDigest(visibleDays, tempUnit, utcOffsetSeconds, city?.locationKey.orEmpty(), nowMillis),

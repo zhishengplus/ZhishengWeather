@@ -42,6 +42,9 @@ internal fun VistaForecastScreen(
         mutableStateOf(days.firstOrNull()?.dateMillis ?: track.firstOrNull()?.dateMillis)
     }
     val selected = track.firstOrNull { it.dateMillis == selectedDate } ?: days.firstOrNull() ?: track.firstOrNull()
+    // 信息摘要 / 图表章节专用逐时：主源仅约 24h，这里补齐 open-meteo 16 天逐时，
+    // 不影响上面「当日逐小时温度」条用的主源 hourly。
+    val trendHourly = rememberDailyTrendHourly(city, hourly)
     Column(Modifier.fillMaxSize().zhishengScreen().statusBarsPadding().navigationBarsPadding()) {
         FeaturePageHeader(if (days.isEmpty()) "多天天气" else "${days.size}日天气预报", "", onBack)
         ForecastLayoutToggle(vertical, onVertical)
@@ -100,6 +103,33 @@ internal fun VistaForecastScreen(
                                 }
                             }
                         }
+                    }
+                }
+                item {
+                    val trendHours = forecastHoursForDate(trendHourly, selected.dateMillis, utcOffsetSeconds)
+                    Column(Modifier.fillMaxWidth().zhishengPanel().padding(chrome.panelPadding),
+                        verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                        Text("信息摘要", color = ZhishengText, fontWeight = FontWeight.SemiBold)
+                        DailyTrendSummarySection(
+                            day = selected,
+                            hours = trendHours,
+                            tempUnit = tempUnit,
+                            windUnit = windUnit,
+                            nowMillis = nowMillis,
+                        )
+                    }
+                }
+                item {
+                    val trendHours = forecastHoursForDate(trendHourly, selected.dateMillis, utcOffsetSeconds)
+                    Column(Modifier.fillMaxWidth().zhishengPanel().padding(chrome.panelPadding),
+                        verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                        Text("逐时指标图表", color = ZhishengText, fontWeight = FontWeight.SemiBold)
+                        DailyTrendChartSection(
+                            day = selected,
+                            hours = trendHours,
+                            tempUnit = tempUnit,
+                            windUnit = windUnit,
+                        )
                     }
                 }
                 if (days.isNotEmpty()) item {
