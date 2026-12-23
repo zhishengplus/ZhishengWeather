@@ -18,7 +18,8 @@ import androidx.compose.ui.graphics.TransformOrigin
 
 // 搜索从城市列表向内进入；返回保留列表。设置、实验室按层级向内进入。
 internal enum class AppScreen {
-    HOME, SEARCH, DAILY_FORECAST, HISTORY, RADAR, TYPHOON, SETTINGS, ATMOSPHERE_LAB, PRECIPITATION, HOURLY_DETAIL
+    HOME, SEARCH, DAILY_FORECAST, HISTORY, RADAR, TYPHOON, SETTINGS, ATMOSPHERE_LAB, PRECIPITATION,
+    HOURLY_DETAIL, FEATURE_HUB
 }
 
 internal fun AppScreen.navSlot(): Int = when (this) {
@@ -27,6 +28,7 @@ internal fun AppScreen.navSlot(): Int = when (this) {
     AppScreen.DAILY_FORECAST -> 2
     AppScreen.PRECIPITATION -> 2
     AppScreen.HOURLY_DETAIL -> 2
+    AppScreen.FEATURE_HUB -> 2
     AppScreen.HISTORY -> 3
     AppScreen.RADAR -> 4
     AppScreen.TYPHOON -> 5
@@ -36,7 +38,7 @@ internal fun AppScreen.navSlot(): Int = when (this) {
 
 internal fun AppScreen.opensFromContent(): Boolean = this in setOf(
     AppScreen.DAILY_FORECAST, AppScreen.PRECIPITATION, AppScreen.HISTORY,
-    AppScreen.RADAR, AppScreen.TYPHOON,
+    AppScreen.RADAR, AppScreen.TYPHOON, AppScreen.FEATURE_HUB,
 )
 
 internal fun overlayEnter(screen: AppScreen, origin: TransformOrigin = TransformOrigin.Center): EnterTransition {

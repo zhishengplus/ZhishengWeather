@@ -305,6 +305,7 @@ fun HomeScreen(
     onPrecipitationClick: () -> Unit = {},
     onHourlyClick: () -> Unit = {},
     onTyphoonClick: () -> Unit,
+    onFeatureHubClick: () -> Unit = {},
     dismissCitiesRequest: Int = 0,
     onCityReady: (String?) -> Unit = {},
 ) {
@@ -496,6 +497,7 @@ fun HomeScreen(
                             onDailyForecastClick = { openCityDetail(onDailyForecastClick) },
                             onPrecipitationClick = { openCityDetail(onPrecipitationClick) }, onHourlyClick = { openCityDetail(onHourlyClick) },
                             onTyphoonClick = { openCityDetail(onTyphoonClick) },
+                            onFeatureHubClick = { openCityDetail(onFeatureHubClick) },
                             outfitState = outfitState,
                             onOutfitOpen = { request -> openCityDetail { outfitRequest = request } },
                         )
@@ -663,6 +665,7 @@ internal fun HomeCityPage(
     indicator: @Composable () -> Unit,
     onHistoryClick: () -> Unit, onRadarClick: () -> Unit, onDailyForecastClick: () -> Unit,
     onPrecipitationClick: () -> Unit, onHourlyClick: () -> Unit, onTyphoonClick: () -> Unit,
+    onFeatureHubClick: () -> Unit = {},
     outfitState: OutfitUiState = rememberOutfitUiState(), onOutfitOpen: ((OutfitDialogRequest) -> Unit)? = null,
 ) {
     val chrome = LocalZhishengChrome.current
@@ -727,6 +730,7 @@ internal fun HomeCityPage(
                     onHistoryClick = onHistoryClick, onRadarClick = onRadarClick,
                     onDailyForecastClick = onDailyForecastClick, onPrecipitationClick = onPrecipitationClick,
                     onHourlyClick = onHourlyClick, onTyphoonClick = onTyphoonClick,
+                    onFeatureHubClick = onFeatureHubClick,
                     outfitState = outfitState, onOutfitOpen = onOutfitOpen,
                 )
                 else -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(
@@ -1311,6 +1315,7 @@ private fun WeatherContent(
     onPrecipitationClick: () -> Unit = {},
     onHourlyClick: () -> Unit = {},
     onTyphoonClick: () -> Unit = {},
+    onFeatureHubClick: () -> Unit = {},
     outfitState: OutfitUiState = rememberOutfitUiState(),
     onOutfitOpen: ((OutfitDialogRequest) -> Unit)? = null,
 ) {
@@ -1479,6 +1484,9 @@ private fun WeatherContent(
                 if (visible) addHomeModule(module)
             }
         }
+        // 特色功能是固定入口，不参与首页模块排序：模块顺序的读写与测试契约
+        // 要求已保存顺序原样返回，插进 moduleOrder 会让既有断言全部失配。
+        item(key = "feature_hub_entry") { Stagger(nextStagger(), entered) { m -> FeatureHubEntryCard(m, onFeatureHubClick) } }
         item { Stagger(nextStagger(), entered) { m -> Footer(data, m) } }
     }
     }
